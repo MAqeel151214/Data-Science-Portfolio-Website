@@ -1,7 +1,8 @@
 import { NavLink } from "@/components/NavLink";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Briefcase, Home, Search } from "lucide-react";
+import ThemeToggle from "@/components/theme/ThemeToggle";
+import { Briefcase, Home, Info, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function TopNav() {
@@ -38,9 +39,21 @@ export default function TopNav() {
             <Briefcase className="h-4 w-4" />
             <span className="font-medium tracking-tight">Work</span>
           </NavLink>
+
+          <NavLink
+            to="/about"
+            className={cn(
+              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
+            )}
+            activeClassName="text-foreground"
+          >
+            <Info className="h-4 w-4" />
+            <span className="font-medium tracking-tight">About</span>
+          </NavLink>
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Button
             variant="outline"
             className="group w-[220px] justify-between px-3 text-muted-foreground hover:text-foreground md:w-[280px]"
@@ -59,3 +72,4 @@ export default function TopNav() {
     </header>
   );
 }
+
