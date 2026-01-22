@@ -2,7 +2,7 @@ import { NavLink } from "@/components/NavLink";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { Briefcase, FileText, Home, Info, Search } from "lucide-react";
+import { Briefcase, FileText, Home, Info, Mail, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function TopNav() {
@@ -60,6 +60,17 @@ export default function TopNav() {
           >
             <FileText className="h-4 w-4" />
             <span className="font-medium tracking-tight">Resume</span>
+          </NavLink>
+
+          <NavLink
+            to="/contact"
+            className={cn(
+              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
+            )}
+            activeClassName="text-foreground"
+          >
+            <Mail className="h-4 w-4" />
+            <span className="font-medium tracking-tight">Contact</span>
           </NavLink>
         </div>
 
