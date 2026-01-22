@@ -10,6 +10,7 @@ import WorkIndex from "./pages/WorkIndex";
 import CaseStudyPage from "./pages/case-study/CaseStudyPage";
 import About from "./pages/About";
 import Resume from "./pages/Resume";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import { useEffect } from "react";
 import PageTransition from "./components/motion/PageTransition";
@@ -75,6 +76,14 @@ function AnimatedRoutes() {
             element={
               <PageTransition>
                 <Resume />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <PageTransition>
+                <Contact />
               </PageTransition>
             }
           />

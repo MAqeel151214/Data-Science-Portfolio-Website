@@ -173,6 +173,20 @@ export default function CommandPalette() {
             Resume
             <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground" />
           </CommandItem>
+          <CommandItem
+            onSelect={() =>
+              go("/contact", {
+                id: "nav:/contact",
+                label: "Contact",
+                to: "/contact",
+                kind: "nav",
+              })
+            }
+          >
+            <FileText className="mr-2 h-4 w-4" />
+            Contact
+            <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground" />
+          </CommandItem>
         </CommandGroup>
 
         <CommandGroup heading="Case studies">
