@@ -10,6 +10,8 @@ import CaseStudyPage from "./pages/case-study/CaseStudyPage";
 import NotFound from "./pages/NotFound";
 import { useEffect } from "react";
 import PageTransition from "./components/motion/PageTransition";
+import TopNav from "./components/layout/TopNav";
+import CommandPalette from "./components/command-palette/CommandPalette";
 
 const queryClient = new QueryClient();
 
@@ -21,44 +23,59 @@ function AnimatedRoutes() {
     document.documentElement.classList.add("dark");
   }, []);
 
+  // Hash navigation: scroll to section ids on route change (supports command palette section jumps)
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = decodeURIComponent(location.hash.replace("#", ""));
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+  }, [location.hash, location.pathname]);
+
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
-        <Route
-          path="/"
-          element={
-            <PageTransition>
-              <Index />
-            </PageTransition>
-          }
-        />
-        <Route
-          path="/work"
-          element={
-            <PageTransition>
-              <WorkIndex />
-            </PageTransition>
-          }
-        />
-        <Route
-          path="/work/:slug"
-          element={
-            <PageTransition>
-              <CaseStudyPage />
-            </PageTransition>
-          }
-        />
-        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        <Route
-          path="*"
-          element={
-            <PageTransition>
-              <NotFound />
-            </PageTransition>
-          }
-        />
-      </Routes>
-    </AnimatePresence>
+    <div className="min-h-screen bg-background">
+      <TopNav />
+      <CommandPalette />
+      <AnimatePresence mode="wait" initial={false}>
+        <Routes location={location} key={location.pathname}>
+          <Route
+            path="/"
+            element={
+              <PageTransition>
+                <Index />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/work"
+            element={
+              <PageTransition>
+                <WorkIndex />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/work/:slug"
+            element={
+              <PageTransition>
+                <CaseStudyPage />
+              </PageTransition>
+            }
+          />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route
+            path="*"
+            element={
+              <PageTransition>
+                <NotFound />
+              </PageTransition>
+            }
+          />
+        </Routes>
+      </AnimatePresence>
+    </div>
   );
 }
 
