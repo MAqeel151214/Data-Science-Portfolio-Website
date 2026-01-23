@@ -19,7 +19,7 @@ Data Narrative Studio is a portfolio platform designed to present data science w
 
 ### Prerequisites
 
-- Node.js 18+ and npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js 18+ (npm comes bundled with Node.js) - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
 ### Installation
 
