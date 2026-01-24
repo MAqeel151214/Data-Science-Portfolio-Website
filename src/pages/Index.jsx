@@ -11,12 +11,12 @@ const Index = () => {
     <main className="min-h-screen bg-background">
       <header className="container py-14 md:py-20">
         <div className="max-w-3xl">
-          <Badge variant="secondary">Data Science Portfolio • Case Studies</Badge>
+          <Badge variant="secondary">Data Narrative Studio • Case Studies</Badge>
           <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-6xl">
-            I build decision systems that turn messy data into measurable business impact.
+            We turn operational data into clear, decision-ready stories.
           </h1>
           <p className="mt-5 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-            Editorial deep dives into ROI, modeling strategy, engineering rigor, and the trade-offs that matter.
+            Each piece shows the business goal, the modeling path, and what shipped—so teams can see how data work lands in the real world.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -24,7 +24,7 @@ const Index = () => {
               <Link to="/work">View selected work</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link to="/work/retention-forecast">Read a case study</Link>
+              <Link to="/work/urban-mobility-dash">Read a case study</Link>
             </Button>
           </div>
         </div>
