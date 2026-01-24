@@ -1,73 +1,93 @@
-# Welcome to your Lovable project
+# Data Narrative Studio
 
-## Project info
+A modern data science portfolio website showcasing case studies and analytics projects with detailed technical narratives.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## About This Project
 
-## How can I edit this code?
+Data Narrative Studio is a portfolio platform designed to present data science work through in-depth case studies, demonstrating ROI, modeling strategies, engineering rigor, and decision-making trade-offs.
 
-There are several ways of editing your application.
+### Features
 
-**Use Lovable**
+- **Case Study Showcase**: Detailed project presentations with technical depth
+- **Interactive Navigation**: Command palette (Cmd/Ctrl+K) for quick navigation
+- **Responsive Design**: Fully responsive layout optimized for all devices
+- **Dark/Light Mode**: Theme switching with system preference detection
+- **Smooth Animations**: Page transitions and motion design with Framer Motion
+- **Modern UI**: Built with shadcn/ui components and Tailwind CSS
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js 18+ (npm comes bundled with Node.js) - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Clone the repository
+git clone https://github.com/MAqeel151214/data-narrative-studio.git
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Navigate to the project directory
+cd data-narrative-studio
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The application will be available at `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Available Scripts
 
-**Use GitHub Codespaces**
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+- `npm run lint` - Run ESLint
+- `npm test` - Run tests
+- `npm run test:watch` - Run tests in watch mode
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Tech Stack
 
-## What technologies are used for this project?
+This project is built with modern web technologies:
 
-This project is built with:
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS with PostCSS
+- **UI Components**: shadcn/ui (Radix UI primitives)
+- **Routing**: React Router v6
+- **Animations**: Framer Motion
+- **State Management**: TanStack Query (React Query)
+- **Form Handling**: React Hook Form with Zod validation
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **Testing**: Vitest with Testing Library
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Project Structure
 
-## How can I deploy this project?
+```
+src/
+├── components/     # Reusable UI components
+├── pages/          # Route pages and case study content
+├── content/        # Case study data and content
+├── hooks/          # Custom React hooks
+├── lib/            # Utility functions and helpers
+└── test/           # Test utilities and setup
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Deployment
 
-## Can I connect a custom domain to my Lovable project?
+This project can be deployed to any static hosting service:
 
-Yes, you can!
+- **Vercel**: Connect your GitHub repository for automatic deployments
+- **Netlify**: Deploy with continuous integration from GitHub
+- **GitHub Pages**: Build and deploy with GitHub Actions
+- **Cloudflare Pages**: Fast global deployment
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Build command: `npm run build`
+Output directory: `dist`
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## License
+
+This project is private and proprietary.
