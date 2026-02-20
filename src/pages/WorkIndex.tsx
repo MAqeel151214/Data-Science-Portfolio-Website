@@ -11,10 +11,10 @@ export default function WorkIndex() {
         <div className="max-w-3xl">
           <Badge variant="secondary">Selected Work</Badge>
           <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-5xl">
-            Case studies built for leaders and delivery teams alike.
+            Case studies designed for decision-makers—and engineers.
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
-            Each piece pairs business stakes with the modeling approach and what shipped, so you can see the full path from idea to outcome.
+            Each piece includes a business hook, the technical strategy, and room for interactive demos.
           </p>
 
           <div className="mt-7">

@@ -4,16 +4,16 @@ import { Separator } from "@/components/ui/separator";
 
 const EXPERIMENTS = [
   {
-    title: "Scenario-first analytics",
-    note: "Build KPIs as controllable levers instead of single forecasts, so teams can explore alternatives.",
+    title: "Scenario-first metrics",
+    note: "Treat KPI movement as a set of controllable levers, not a single forecast.",
   },
   {
     title: "Decision memos as code",
-    note: "Ship analytics/model changes with a short, version-controlled rationale and rollback path.",
+    note: "Ship model/analytics changes with a short, diffable rationale and a rollback path.",
   },
   {
     title: "Evaluation harnesses",
-    note: "Make experiments cheap by standardizing test datasets, metrics, and failure modes.",
+    note: "Make experiments cheap by standardizing datasets, metrics, and failure modes.",
   },
 ];
 
@@ -24,11 +24,9 @@ export default function About() {
         <div className="container py-12 md:py-16">
           <div className="max-w-3xl">
             <Badge variant="secondary">About / Philosophy</Badge>
-            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-5xl">
-              Clear thinking, measured outcomes.
-            </h1>
+            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-5xl">Writing, rigor, and leverage.</h1>
             <p className="mt-4 text-pretty text-lg text-muted-foreground">
-              I care about work that holds up under scrutiny: clear assumptions, measurable outcomes, and engineering decisions you can defend in a room.
+              I care about work that holds up in a room: clear assumptions, measurable outcomes, and engineering decisions you can defend.
             </p>
           </div>
         </div>
@@ -39,7 +37,7 @@ export default function About() {
           <Card>
             <CardHeader className="space-y-1">
               <CardTitle className="text-xl tracking-tight">Current experiments</CardTitle>
-              <p className="text-sm text-muted-foreground">Ideas I'm actively testing in real projects.</p>
+              <p className="text-sm text-muted-foreground">A small list of ideas I’m actively stress-testing.</p>
             </CardHeader>
             <CardContent className="space-y-6">
               {EXPERIMENTS.map((e, idx) => (

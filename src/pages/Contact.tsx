@@ -17,16 +17,18 @@ const contactSchema = z.object({
   message: z.string().trim().min(1, "Message is required").max(2000, "Max 2000 characters"),
 });
 
+type ContactValues = z.infer<typeof contactSchema>;
+
 export default function Contact() {
   const { toast } = useToast();
 
-  const form = useForm({
+  const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: "", email: "", subject: "", message: "" },
     mode: "onBlur",
   });
 
-  const onSubmit = (values) => {
+  const onSubmit = (values: ContactValues) => {
     const parsed = contactSchema.safeParse(values);
     if (!parsed.success) {
       toast({
@@ -38,9 +40,10 @@ export default function Contact() {
     }
 
     const { name, email, subject, message } = parsed.data;
-    const to = "contact@example.com";
+    const to = "hello@example.com";
     const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
     const href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // encodeURIComponent ensures user input is safely encoded for the URL.
 
     window.location.href = href;
   };
@@ -53,7 +56,7 @@ export default function Contact() {
             <Badge variant="secondary">Contact</Badge>
             <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-5xl">Say hello.</h1>
             <p className="mt-4 text-pretty text-lg text-muted-foreground">
-              If you're reaching out about a project, tell me the decision you're trying to make, the constraints, and what "good" looks like.
+              If you’re reaching out about a project, tell me the decision you’re trying to make, the constraints, and what “good” looks like.
             </p>
           </div>
         </div>
@@ -129,7 +132,7 @@ export default function Contact() {
                     <div className="flex flex-wrap items-center gap-3">
                       <Button type="submit">Open email client</Button>
                       <Button asChild variant="outline">
-                        <a href="mailto:contact@example.com">Email directly</a>
+                        <a href="mailto:hello@example.com">Email directly</a>
                       </Button>
                       <span className="text-xs text-muted-foreground">
                         This form opens your email app—nothing is stored.
@@ -150,8 +153,8 @@ export default function Contact() {
                 <CardContent className="space-y-3 text-sm">
                   <div>
                     <div className="text-xs text-muted-foreground">Email</div>
-                    <a className="block font-medium hover:underline" href="mailto:contact@example.com">
-                      contact@example.com
+                    <a className="block font-medium hover:underline" href="mailto:hello@example.com">
+                      hello@example.com
                     </a>
                   </div>
 
