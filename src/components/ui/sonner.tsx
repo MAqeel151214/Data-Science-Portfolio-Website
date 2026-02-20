@@ -1,7 +1,4 @@
-<<<<<<< HEAD
-=======
 import * as React from "react";
->>>>>>> parent of 3ef011d (Convert all source files from TypeScript to JavaScript)
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, toast } from "sonner";
 
