@@ -1,29 +1,38 @@
 import type { CaseStudySection as CaseStudySectionType } from "@/content/caseStudies";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import CodeSnippet from "@/components/case-study/CodeSnippet";
 
 export default function CaseStudySection({ section }: { section: CaseStudySectionType }) {
   return (
-    <section id={section.id} className="scroll-mt-24">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {section.eyebrow ? <Badge variant="secondary">{section.eyebrow}</Badge> : null}
-          <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
-        </div>
-        <Separator />
-        <div className="space-y-4">
+    <section id={section.id} className="scroll-mt-32">
+      <div className="space-y-6">
+        <header className="space-y-2">
+          {section.eyebrow && (
+            <span className="block text-xs font-semibold uppercase tracking-widest text-primary">
+              {section.eyebrow}
+            </span>
+          )}
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            {section.title}
+          </h2>
+        </header>
+
+        <div className="space-y-6 text-lg leading-relaxed text-muted-foreground/90">
           {section.body.map((p, idx) => (
-            <p key={idx} className="text-pretty text-sm leading-relaxed text-muted-foreground">
+            <p key={idx} className="text-pretty">
               {p}
             </p>
           ))}
         </div>
-        {section.code ? (
-          <div className="pt-2">
-            <CodeSnippet language={section.code.language} title={section.code.title} snippet={section.code.snippet} />
+
+        {section.code && (
+          <div className="mt-8 overflow-hidden rounded-lg border bg-muted/30">
+            <CodeSnippet
+              language={section.code.language}
+              title={section.code.title}
+              snippet={section.code.snippet}
+            />
           </div>
-        ) : null}
+        )}
       </div>
     </section>
   );

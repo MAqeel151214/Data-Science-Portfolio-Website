@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import { useEffect } from "react";
 import PageTransition from "./components/motion/PageTransition";
 import TopNav from "./components/layout/TopNav";
+import Footer from "./components/layout/Footer";
 import CommandPalette from "./components/command-palette/CommandPalette";
 
 const queryClient = new QueryClient();
@@ -34,14 +35,15 @@ function AnimatedRoutes() {
   }, [location.hash, location.pathname]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex flex-col">
       <TopNav />
       <CommandPalette />
-      <AnimatePresence mode="wait" initial={false}>
-        <Routes location={location} key={location.pathname}>
-          <Route
-            path="/"
-            element={
+      <div className="flex-1">
+        <AnimatePresence mode="wait" initial={false}>
+          <Routes location={location} key={location.pathname}>
+            <Route
+              path="/"
+              element={
               <PageTransition>
                 <Index />
               </PageTransition>
@@ -98,6 +100,8 @@ function AnimatedRoutes() {
           />
         </Routes>
       </AnimatePresence>
+      </div>
+      <Footer />
     </div>
   );
 }

@@ -1,6 +1,4 @@
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export type TocItem = {
   id: string;
@@ -16,35 +14,38 @@ export default function CaseStudyTOC({
   activeId: string | null;
 }) {
   return (
-    <Card>
-      <CardHeader className="space-y-2">
-        <Badge variant="secondary">On this page</Badge>
-        <CardTitle className="text-sm font-medium">Table of contents</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <nav aria-label="Table of contents" className="space-y-2">
-          {items.map((item) => {
-            const active = activeId === item.id;
-            return (
+    <nav aria-label="Table of contents" className="relative">
+      <ul className="space-y-4 border-l border-border pl-4">
+        {items.map((item) => {
+          const active = activeId === item.id;
+          return (
+            <li key={item.id} className="relative">
+              {active && (
+                <div
+                  className="absolute -left-[17px] top-1 h-4 w-[2px] bg-primary rounded-full"
+                  aria-hidden="true"
+                />
+              )}
               <a
-                key={item.id}
                 href={`#${item.id}`}
                 className={cn(
-                  "block rounded-md px-2 py-1 text-sm transition-colors",
-                  active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                  "block text-sm transition-colors",
+                  active
+                    ? "font-medium text-primary"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="truncate">{item.label}</span>
-                  {item.eyebrow ? (
-                    <span className={cn("text-[11px]", active ? "text-accent-foreground/80" : "text-muted-foreground")}>{item.eyebrow}</span>
-                  ) : null}
-                </div>
+                <span className="block truncate">{item.label}</span>
+                {item.eyebrow && (
+                  <span className="mt-0.5 block text-[10px] uppercase tracking-wider text-muted-foreground/70">
+                    {item.eyebrow}
+                  </span>
+                )}
               </a>
-            );
-          })}
-        </nav>
-      </CardContent>
-    </Card>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

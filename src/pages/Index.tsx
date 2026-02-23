@@ -3,70 +3,98 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getFeaturedCaseStudies } from "@/content/caseStudies";
+import { ArrowRight, TrendingUp } from "lucide-react";
 
 const Index = () => {
   const featured = getFeaturedCaseStudies();
 
   return (
     <main className="min-h-screen bg-background">
-      <header className="container py-14 md:py-20">
-        <div className="max-w-3xl">
-          <Badge variant="secondary">Data Science Portfolio • Case Studies</Badge>
-          <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-6xl">
-            I build decision systems that turn messy data into measurable business impact.
+      {/* Hero Section */}
+      <section className="container flex min-h-[80vh] flex-col items-center justify-center py-24 text-center">
+        <div className="max-w-4xl space-y-8">
+          <Badge variant="outline" className="px-4 py-1 text-sm uppercase tracking-widest">
+            Data Narrative Studio
+          </Badge>
+
+          <h1 className="text-balance font-serif text-5xl font-bold tracking-tight text-primary sm:text-6xl md:text-7xl lg:text-8xl">
+            Building decision systems for measurable impact.
           </h1>
-          <p className="mt-5 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-            Editorial deep dives into ROI, modeling strategy, engineering rigor, and the trade-offs that matter.
+
+          <p className="mx-auto max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl/relaxed">
+            I turn messy data into clear strategic advantages. Editorial deep dives into ROI, modeling strategy, and engineering rigor.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild>
-              <Link to="/work">View selected work</Link>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Button asChild size="lg" className="h-12 px-8 text-base">
+              <Link to="/work">
+                View Selected Work <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
-            <Button asChild variant="outline">
-              <Link to="/work/retention-forecast">Read a case study</Link>
+            <Button asChild variant="outline" size="lg" className="h-12 px-8 text-base">
+              <Link to="/about">About Me</Link>
             </Button>
           </div>
         </div>
-      </header>
+      </section>
 
-      <section className="container pb-16 md:pb-24">
-        <div className="mb-6 flex items-end justify-between gap-4">
+      {/* Selected Work Section */}
+      <section className="container pb-24 md:pb-32">
+        <div className="mb-12 flex items-end justify-between border-b pb-4">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">Selected work</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Three deep dives—no link farms.</p>
+            <h2 className="font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+              Selected Work
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Recent case studies and technical deep dives.
+            </p>
           </div>
-          <Button asChild variant="ghost">
-            <Link to="/work">All case studies</Link>
+          <Button asChild variant="ghost" className="hidden sm:flex">
+            <Link to="/work">View all case studies &rarr;</Link>
           </Button>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((cs) => (
-            <Card key={cs.slug} className="group overflow-hidden">
-              <CardHeader>
-                <CardTitle className="text-xl tracking-tight">{cs.title}</CardTitle>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {cs.tags.slice(0, 3).map((t) => (
-                    <Badge key={t} variant="secondary">
-                      {t}
-                    </Badge>
-                  ))}
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">{cs.subtitle}</p>
-                <div className="flex items-center justify-between">
-                  <div className="text-sm">
-                    <span className="text-muted-foreground">Impact:</span> {cs.hook.roiHeadline}
+            <Link key={cs.slug} to={`/work/${cs.slug}`} className="group block h-full">
+              <Card className="h-full overflow-hidden border transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                <CardHeader className="space-y-4 pb-4">
+                  <div className="flex flex-wrap gap-2">
+                    {cs.tags.slice(0, 2).map((t) => (
+                      <Badge key={t} variant="secondary" className="font-normal text-xs uppercase tracking-wide">
+                        {t}
+                      </Badge>
+                    ))}
                   </div>
-                  <Button asChild variant="secondary" className="transition-transform group-hover:-translate-y-0.5">
-                    <Link to={`/work/${cs.slug}`}>Deep dive</Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+                  <CardTitle className="font-serif text-2xl leading-tight group-hover:text-primary/90">
+                    {cs.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <p className="text-muted-foreground line-clamp-3">
+                    {cs.subtitle}
+                  </p>
+
+                  {/* Key Metrics Preview */}
+                  <div className="grid grid-cols-2 gap-4 rounded-lg bg-muted/30 p-4">
+                    <div className="space-y-1">
+                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Impact</p>
+                      <div className="flex items-center gap-1.5 font-semibold text-primary">
+                        <TrendingUp className="h-3.5 w-3.5" />
+                        {cs.hook.roiHeadline}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
+        </div>
+
+        <div className="mt-8 flex justify-center sm:hidden">
+          <Button asChild variant="outline" className="w-full">
+            <Link to="/work">View all case studies</Link>
+          </Button>
         </div>
       </section>
     </main>
