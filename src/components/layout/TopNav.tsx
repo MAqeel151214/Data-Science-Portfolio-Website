@@ -1,97 +1,75 @@
-import { NavLink } from "@/components/NavLink";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { Briefcase, FileText, Home, Info, Mail, Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Search } from "lucide-react";
 
 export default function TopNav() {
-  const [kbd, setKbd] = useState<string>("Ctrl K");
+  const location = useLocation();
 
-  useEffect(() => {
-    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
-    setKbd(isMac ? "⌘ K" : "Ctrl K");
-  }, []);
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/work", label: "Work" },
+    { href: "/about", label: "About" },
+    // { href: "/resume", label: "Resume" }, // Optional
+  ];
+
+  const isActive = (path: string) => {
+    if (path === "/" && location.pathname !== "/") return false;
+    return location.pathname.startsWith(path);
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center justify-between gap-4">
-        <div className="flex items-center gap-1">
-          <NavLink
-            to="/"
-            end
-            className={cn(
-              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
-            )}
-            activeClassName="text-foreground"
-          >
-            <Home className="h-4 w-4" />
-            <span className="font-medium tracking-tight">Home</span>
-          </NavLink>
-
-          <NavLink
-            to="/work"
-            className={cn(
-              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
-            )}
-            activeClassName="text-foreground"
-          >
-            <Briefcase className="h-4 w-4" />
-            <span className="font-medium tracking-tight">Work</span>
-          </NavLink>
-
-          <NavLink
-            to="/about"
-            className={cn(
-              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
-            )}
-            activeClassName="text-foreground"
-          >
-            <Info className="h-4 w-4" />
-            <span className="font-medium tracking-tight">About</span>
-          </NavLink>
-
-          <NavLink
-            to="/resume"
-            className={cn(
-              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
-            )}
-            activeClassName="text-foreground"
-          >
-            <FileText className="h-4 w-4" />
-            <span className="font-medium tracking-tight">Resume</span>
-          </NavLink>
-
-          <NavLink
-            to="/contact"
-            className={cn(
-              "group inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground",
-            )}
-            activeClassName="text-foreground"
-          >
-            <Mail className="h-4 w-4" />
-            <span className="font-medium tracking-tight">Contact</span>
-          </NavLink>
+    <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between">
+        {/* Brand */}
+        <div className="mr-4 hidden md:flex">
+          <Link to="/" className="mr-6 flex items-center space-x-2">
+            <span className="hidden font-serif text-xl font-bold tracking-tight sm:inline-block">
+              Data Narrative Studio
+            </span>
+          </Link>
         </div>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
+        {/* Mobile Brand (if needed) or just duplicate for simplicity logic */}
+        <Link to="/" className="mr-6 flex items-center space-x-2 md:hidden">
+            <span className="font-serif text-lg font-bold tracking-tight">
+              DNS
+            </span>
+        </Link>
+
+
+        {/* Navigation */}
+        <nav className="flex items-center gap-6 text-sm font-medium">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              className={cn(
+                "transition-colors hover:text-foreground/80",
+                isActive(link.href) ? "text-foreground" : "text-foreground/60"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Actions */}
+        <div className="flex flex-1 items-center justify-end gap-2">
           <Button
-            variant="outline"
-            className="group w-[220px] justify-between px-3 text-muted-foreground hover:text-foreground md:w-[280px]"
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
             onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
+            title="Search (Cmd+K)"
           >
-            <span className="inline-flex items-center gap-2">
-              <Search className="h-4 w-4" />
-              <span className="text-sm">Search…</span>
-            </span>
-            <span className="rounded border bg-muted/30 px-2 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-              {kbd}
-            </span>
+            <Search className="h-4 w-4" />
+            <span className="sr-only">Search</span>
           </Button>
+          <ThemeToggle />
         </div>
       </div>
     </header>
   );
 }
-
