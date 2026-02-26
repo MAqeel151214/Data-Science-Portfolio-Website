@@ -2,42 +2,33 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="border-t bg-muted/40 py-12 md:py-16">
-      <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
-        <div className="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
-          <Link to="/" className="font-serif text-lg font-bold tracking-tight">
+    <footer className="border-t border-border/40 bg-background py-16 md:py-24">
+      <div className="container flex flex-col items-center justify-between gap-8 md:flex-row">
+        <div className="flex flex-col items-center gap-6 px-8 text-center md:flex-row md:gap-8 md:px-0 md:text-left">
+          <Link to="/" className="font-serif text-xl font-bold tracking-tight text-primary">
             Data Narrative Studio
           </Link>
-          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
+          <p className="text-sm font-medium leading-loose text-muted-foreground/60">
             Built by{" "}
             <a
               href="#"
               target="_blank"
               rel="noreferrer"
-              className="font-medium underline underline-offset-4"
+              className="text-foreground decoration-2 underline-offset-4 hover:underline"
             >
               MAqeel151214
-            </a>
-            . The source code is available on{" "}
-            <a
-              href="https://github.com/MAqeel151214/data-narrative-studio"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline underline-offset-4"
-            >
-              GitHub
             </a>
             .
           </p>
         </div>
-        <div className="flex gap-4">
-          <Link to="/work" className="text-sm font-medium underline-offset-4 hover:underline">
+        <div className="flex gap-8">
+          <Link to="/work" className="text-sm font-semibold text-muted-foreground transition-colors hover:text-primary hover:underline underline-offset-4">
             Work
           </Link>
-          <Link to="/about" className="text-sm font-medium underline-offset-4 hover:underline">
+          <Link to="/about" className="text-sm font-semibold text-muted-foreground transition-colors hover:text-primary hover:underline underline-offset-4">
             About
           </Link>
-          <Link to="/contact" className="text-sm font-medium underline-offset-4 hover:underline">
+          <Link to="/contact" className="text-sm font-semibold text-muted-foreground transition-colors hover:text-primary hover:underline underline-offset-4">
             Contact
           </Link>
         </div>
