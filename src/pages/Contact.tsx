@@ -5,7 +5,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -29,58 +29,53 @@ export default function Contact() {
   });
 
   const onSubmit = (values: ContactValues) => {
-    const parsed = contactSchema.safeParse(values);
-    if (!parsed.success) {
-      toast({
-        title: "Check the form",
-        description: "Please fix the fields marked in red.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const { name, email, subject, message } = parsed.data;
+    // In a real app, you might send this to an API.
+    // For now, we construct a mailto link.
+    const { name, email, subject, message } = values;
     const to = "hello@example.com";
     const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
     const href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    // encodeURIComponent ensures user input is safely encoded for the URL.
 
     window.location.href = href;
+    toast({
+      title: "Opening email client...",
+      description: "If nothing happens, please email hello@example.com directly.",
+    });
   };
 
   return (
     <main className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container py-12 md:py-16">
-          <div className="max-w-3xl">
-            <Badge variant="secondary">Contact</Badge>
-            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-5xl">Say hello.</h1>
-            <p className="mt-4 text-pretty text-lg text-muted-foreground">
+      <header className="border-b border-border/40 bg-secondary/20">
+        <div className="container py-24 md:py-32">
+          <div className="max-w-4xl space-y-8">
+            <Badge variant="secondary" className="rounded-full bg-background px-4 py-1.5 text-sm font-medium uppercase tracking-wider text-foreground">Contact</Badge>
+            <h1 className="text-balance font-serif text-5xl font-extrabold tracking-tighter text-primary md:text-7xl">Say hello.</h1>
+            <p className="max-w-2xl text-pretty text-xl leading-relaxed text-muted-foreground">
               If you’re reaching out about a project, tell me the decision you’re trying to make, the constraints, and what “good” looks like.
             </p>
           </div>
         </div>
       </header>
 
-      <section className="container py-10 md:py-12">
-        <div className="grid gap-8 lg:grid-cols-[1fr,320px]">
+      <section className="container py-16 md:py-24">
+        <div className="grid gap-12 lg:grid-cols-[1fr,360px]">
           <div className="min-w-0">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-xl tracking-tight">Write a note</CardTitle>
+            <Card className="rounded-3xl border-none bg-secondary/30 shadow-sm">
+              <CardHeader className="p-8 pb-4">
+                <CardTitle className="font-serif text-2xl font-bold tracking-tight">Write a note</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="p-8 pt-4">
                 <Form {...form}>
-                  <form className="space-y-5" onSubmit={form.handleSubmit(onSubmit)}>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                  <form className="space-y-6" onSubmit={form.handleSubmit(onSubmit)}>
+                    <div className="grid gap-6 sm:grid-cols-2">
                       <FormField
                         control={form.control}
                         name="name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Name</FormLabel>
+                            <FormLabel className="text-base font-medium">Name</FormLabel>
                             <FormControl>
-                              <Input autoComplete="name" placeholder="Your name" {...field} />
+                              <Input className="h-12 rounded-xl bg-background border-border/50" autoComplete="name" placeholder="Your name" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -91,9 +86,9 @@ export default function Contact() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email</FormLabel>
+                            <FormLabel className="text-base font-medium">Email</FormLabel>
                             <FormControl>
-                              <Input autoComplete="email" inputMode="email" placeholder="you@company.com" {...field} />
+                              <Input className="h-12 rounded-xl bg-background border-border/50" autoComplete="email" inputMode="email" placeholder="you@company.com" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -106,9 +101,9 @@ export default function Contact() {
                       name="subject"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Subject</FormLabel>
+                          <FormLabel className="text-base font-medium">Subject</FormLabel>
                           <FormControl>
-                            <Input placeholder="What are you working on?" {...field} />
+                            <Input className="h-12 rounded-xl bg-background border-border/50" placeholder="What are you working on?" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -120,24 +115,24 @@ export default function Contact() {
                       name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Message</FormLabel>
+                          <FormLabel className="text-base font-medium">Message</FormLabel>
                           <FormControl>
-                            <Textarea rows={7} placeholder="Context, constraints, timeline, and the decision…" {...field} />
+                            <Textarea className="min-h-[160px] rounded-xl bg-background border-border/50 resize-y" placeholder="Context, constraints, timeline, and the decision…" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      <Button type="submit">Open email client</Button>
-                      <Button asChild variant="outline">
+                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                      <Button type="submit" size="lg" className="rounded-full px-8 text-base">Open email client</Button>
+                      <Button asChild variant="outline" size="lg" className="rounded-full border-2 px-8 text-base">
                         <a href="mailto:hello@example.com">Email directly</a>
                       </Button>
-                      <span className="text-xs text-muted-foreground">
-                        This form opens your email app—nothing is stored.
-                      </span>
                     </div>
+                    <p className="text-sm text-muted-foreground/80">
+                        This form opens your default email app—nothing is stored on this server.
+                    </p>
                   </form>
                 </Form>
               </CardContent>
@@ -145,30 +140,30 @@ export default function Contact() {
           </div>
 
           <aside className="min-w-0">
-            <div className="sticky top-8 space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-sm font-medium">Links</CardTitle>
+            <div className="sticky top-24 space-y-8">
+              <Card className="rounded-3xl border-none bg-background shadow-lg shadow-secondary/20">
+                <CardHeader className="p-8 pb-4">
+                  <CardTitle className="font-serif text-lg font-bold">Connect</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3 text-sm">
+                <CardContent className="space-y-6 p-8 pt-4">
                   <div>
-                    <div className="text-xs text-muted-foreground">Email</div>
-                    <a className="block font-medium hover:underline" href="mailto:hello@example.com">
+                    <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mb-1">Email</div>
+                    <a className="block text-lg font-medium text-primary hover:underline underline-offset-4" href="mailto:hello@example.com">
                       hello@example.com
                     </a>
                   </div>
 
-                  <Separator />
+                  <Separator className="bg-border/50" />
 
-                  <a className="block text-muted-foreground hover:text-foreground" href="#" onClick={(e) => e.preventDefault()}>
-                    LinkedIn (placeholder)
-                  </a>
-                  <a className="block text-muted-foreground hover:text-foreground" href="#" onClick={(e) => e.preventDefault()}>
-                    GitHub (placeholder)
-                  </a>
-                  <a className="block text-muted-foreground hover:text-foreground" href="#" onClick={(e) => e.preventDefault()}>
-                    Calendar link (placeholder)
-                  </a>
+                  <div className="space-y-3">
+                    <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">Social</div>
+                    <a className="block text-base font-medium text-muted-foreground hover:text-primary transition-colors" href="#" onClick={(e) => e.preventDefault()}>
+                      LinkedIn
+                    </a>
+                    <a className="block text-base font-medium text-muted-foreground hover:text-primary transition-colors" href="#" onClick={(e) => e.preventDefault()}>
+                      GitHub
+                    </a>
+                  </div>
                 </CardContent>
               </Card>
             </div>

@@ -20,31 +20,31 @@ const EXPERIMENTS = [
 export default function About() {
   return (
     <main className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container py-12 md:py-16">
-          <div className="max-w-3xl">
-            <Badge variant="secondary">About / Philosophy</Badge>
-            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight md:text-5xl">Writing, rigor, and leverage.</h1>
-            <p className="mt-4 text-pretty text-lg text-muted-foreground">
+      <header className="border-b border-border/40 bg-secondary/20">
+        <div className="container py-24 md:py-32">
+          <div className="max-w-4xl space-y-8">
+            <Badge variant="secondary" className="rounded-full bg-background px-4 py-1.5 text-sm font-medium uppercase tracking-wider text-foreground">About / Philosophy</Badge>
+            <h1 className="text-balance font-serif text-5xl font-extrabold tracking-tighter text-primary md:text-7xl">Writing, rigor, and leverage.</h1>
+            <p className="max-w-2xl text-pretty text-xl leading-relaxed text-muted-foreground">
               I care about work that holds up in a room: clear assumptions, measurable outcomes, and engineering decisions you can defend.
             </p>
           </div>
         </div>
       </header>
 
-      <section className="container py-10 md:py-12">
-        <div className="max-w-3xl">
-          <Card>
-            <CardHeader className="space-y-1">
-              <CardTitle className="text-xl tracking-tight">Current experiments</CardTitle>
-              <p className="text-sm text-muted-foreground">A small list of ideas I’m actively stress-testing.</p>
+      <section className="container py-16 md:py-24">
+        <div className="max-w-4xl">
+          <Card className="rounded-3xl border-none bg-secondary/30 shadow-sm">
+            <CardHeader className="space-y-2 p-8 pb-4">
+              <CardTitle className="font-serif text-2xl font-bold tracking-tight">Current experiments</CardTitle>
+              <p className="text-base text-muted-foreground">A small list of ideas I’m actively stress-testing.</p>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-8 p-8 pt-4">
               {EXPERIMENTS.map((e, idx) => (
-                <div key={e.title} className="space-y-2">
-                  <div className="text-sm font-medium">{e.title}</div>
-                  <p className="text-sm text-muted-foreground">{e.note}</p>
-                  {idx < EXPERIMENTS.length - 1 ? <Separator /> : null}
+                <div key={e.title} className="space-y-3">
+                  <div className="text-lg font-bold text-primary">{e.title}</div>
+                  <p className="text-base leading-relaxed text-muted-foreground">{e.note}</p>
+                  {idx < EXPERIMENTS.length - 1 ? <Separator className="bg-border/50" /> : null}
                 </div>
               ))}
             </CardContent>
