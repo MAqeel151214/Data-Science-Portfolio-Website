@@ -14,9 +14,11 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import { useEffect } from "react";
 import PageTransition from "./components/motion/PageTransition";
+import ScrollProgress from "./components/motion/ScrollProgress";
 import TopNav from "./components/layout/TopNav";
 import Footer from "./components/layout/Footer";
 import CommandPalette from "./components/command-palette/CommandPalette";
+import BackToTop from "./components/ui/BackToTop";
 
 const queryClient = new QueryClient();
 
@@ -36,8 +38,10 @@ function AnimatedRoutes() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <ScrollProgress />
       <TopNav />
       <CommandPalette />
+      <BackToTop />
       <div className="flex-1">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>

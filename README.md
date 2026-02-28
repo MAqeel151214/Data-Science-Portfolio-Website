@@ -1,10 +1,10 @@
 # Data Narrative Studio
 
-A modern data science portfolio website showcasing case studies and analytics projects with detailed technical narratives.
+A modern, visually stunning data science portfolio website showcasing case studies and analytics projects with detailed technical narratives, advanced motion design, and interactive UI elements.
 
 ## About This Project
 
-Data Narrative Studio is a portfolio platform designed to present data science work through in-depth case studies, demonstrating ROI, modeling strategies, engineering rigor, and decision-making trade-offs.
+Data Narrative Studio is a portfolio platform designed to present data science work through in-depth case studies, demonstrating ROI, modeling strategies, engineering rigor, and decision-making trade-offs — wrapped in a premium, creative user experience.
 
 ### Features
 
@@ -14,6 +14,32 @@ Data Narrative Studio is a portfolio platform designed to present data science w
 - **Dark/Light Mode**: Theme switching with system preference detection
 - **Smooth Animations**: Page transitions and motion design with Framer Motion
 - **Modern UI**: Built with shadcn/ui components and Tailwind CSS
+
+### Advanced UI Features
+
+- **Particle Network Background**: Interactive canvas-based particle field with mouse-reactive connections on the hero section
+- **Scroll Progress Bar**: Animated progress indicator at the top of the page that tracks scroll position
+- **Text Scramble Effect**: Hero headline animates through random characters before revealing (cipher decode effect)
+- **Mouse Spotlight Tracking**: Radial gradient that follows the cursor on hero and card sections
+- **3D Tilt Cards**: Project cards with perspective-based tilt that responds to mouse position
+- **Scroll Reveal Animations**: Content elements fade/slide in with blur transitions as they enter the viewport
+- **Animated Statistics Strip**: Numbers count up with eased animation when scrolled into view
+- **Tech Stack Marquee**: Infinite-scrolling ticker of technologies with edge fade effects
+- **Animated Skill Bars**: Resume skills visualized with animated progress bars that fill on scroll
+- **Floating Back-to-Top Button**: Spring-animated button that appears on scroll with smooth scroll-to-top
+- **"Available for Work" Status Pulse**: Live status indicator with animated ping effect in the navigation
+- **Animated Nav Pills**: Active navigation link highlighted with a layout-animated pill (shared layout animation)
+- **Mobile Hamburger Menu**: Animated mobile navigation with smooth expand/collapse transitions
+- **Scroll-Aware Nav Shadow**: Navigation bar gains subtle shadow on scroll for depth perception
+- **Enhanced Footer**: Gradient background, animated social link icons with hover lift effects
+- **Glitch Effect 404 Page**: Creative error page with real-time character scrambling, chromatic aberration layers, and scanline overlay
+- **Interactive Contact Cards**: Social links with hover slide animation and spotlight effects
+- **Operating Principles Section**: Numbered principle cards with hover-rotate micro-interactions
+- **CTA Section**: Full-width call-to-action with spotlight cursor tracking
+- **Gradient Orbs**: Floating, animated background gradient blobs for ambient visual depth
+- **Custom Scrollbar**: Styled thin scrollbar matching the theme
+- **Custom Text Selection**: Themed selection highlight colors
+- **Smooth Scroll**: Native smooth scrolling behavior across the site
 
 ## Getting Started
 
@@ -68,12 +94,29 @@ This project is built with modern web technologies:
 
 ```
 src/
-├── components/     # Reusable UI components
-├── pages/          # Route pages and case study content
-├── content/        # Case study data and content
-├── hooks/          # Custom React hooks
-├── lib/            # Utility functions and helpers
-└── test/           # Test utilities and setup
+├── components/
+│   ├── case-study/       # Case study detail components
+│   ├── command-palette/  # Cmd+K command palette
+│   ├── layout/           # TopNav, Footer
+│   ├── motion/           # Animation components
+│   │   ├── PageTransition.tsx    # Route transition wrapper
+│   │   ├── ParticleField.tsx     # Canvas particle network
+│   │   ├── ScrollProgress.tsx    # Scroll progress bar
+│   │   ├── ScrollReveal.tsx      # Scroll-triggered reveal
+│   │   ├── SpotlightCard.tsx     # Mouse-tracking spotlight
+│   │   ├── TextScramble.tsx      # Cipher text reveal effect
+│   │   └── TiltCard.tsx          # 3D perspective tilt
+│   ├── theme/            # ThemeProvider, ThemeToggle
+│   └── ui/               # shadcn/ui + custom components
+│       ├── BackToTop.tsx         # Floating scroll-to-top
+│       ├── StatsStrip.tsx        # Animated counter stats
+│       ├── StatusPulse.tsx       # "Available" status badge
+│       └── TechMarquee.tsx       # Infinite tech ticker
+├── content/              # Case study data and content
+├── hooks/                # Custom React hooks
+├── lib/                  # Utility functions and helpers
+├── pages/                # Route pages and layouts
+└── test/                 # Test utilities and setup
 ```
 
 ## Deployment

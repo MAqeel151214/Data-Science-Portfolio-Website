@@ -2,15 +2,32 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { Search } from "lucide-react";
+import StatusPulse from "@/components/ui/StatusPulse";
+import { Search, Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function TopNav() {
   const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Close mobile menu on route change
+  useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  // Detect scroll for enhanced shadow
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/work", label: "Work" },
     { href: "/about", label: "About" },
+    { href: "/resume", label: "Resume" },
+    { href: "/contact", label: "Contact" },
   ];
 
   const isActive = (path: string) => {
@@ -19,12 +36,17 @@ export default function TopNav() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md transition-shadow supports-[backdrop-filter]:bg-background/60",
+        scrolled && "shadow-sm shadow-primary/5"
+      )}
+    >
       <div className="container flex h-16 items-center justify-between">
         {/* Brand */}
         <div className="mr-4 hidden md:flex">
-          <Link to="/" className="mr-6 flex items-center space-x-2">
-            <span className="hidden font-serif text-xl font-bold tracking-tighter sm:inline-block">
+          <Link to="/" className="mr-6 flex items-center space-x-2 group">
+            <span className="hidden font-serif text-xl font-bold tracking-tighter sm:inline-block transition-colors group-hover:text-primary">
               Data Narrative Studio
             </span>
           </Link>
@@ -32,29 +54,37 @@ export default function TopNav() {
 
         {/* Mobile Brand */}
         <Link to="/" className="mr-6 flex items-center space-x-2 md:hidden">
-            <span className="font-serif text-lg font-bold tracking-tighter">
-              DNS
-            </span>
+          <span className="font-serif text-lg font-bold tracking-tighter">DNS</span>
         </Link>
 
-        {/* Navigation */}
-        <nav className="flex items-center gap-8 text-sm font-medium">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-1 text-sm font-medium md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               to={link.href}
               className={cn(
-                "transition-colors hover:text-foreground",
-                isActive(link.href) ? "text-foreground font-semibold" : "text-muted-foreground"
+                "relative rounded-full px-4 py-2 transition-all hover:text-foreground",
+                isActive(link.href)
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground"
               )}
             >
-              {link.label}
+              {isActive(link.href) && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-full bg-secondary"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">{link.label}</span>
             </Link>
           ))}
         </nav>
 
         {/* Actions */}
         <div className="flex flex-1 items-center justify-end gap-2">
+          <StatusPulse className="hidden lg:inline-flex" />
           <Button
             variant="ghost"
             size="icon"
@@ -66,8 +96,49 @@ export default function TopNav() {
             <span className="sr-only">Search</span>
           </Button>
           <ThemeToggle />
+
+          {/* Mobile hamburger */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 rounded-full md:hidden"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </Button>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden border-t border-border/40 md:hidden"
+          >
+            <div className="container flex flex-col gap-1 py-4">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={cn(
+                    "rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                    isActive(link.href)
+                      ? "bg-secondary text-foreground font-semibold"
+                      : "text-muted-foreground hover:bg-secondary/50"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
