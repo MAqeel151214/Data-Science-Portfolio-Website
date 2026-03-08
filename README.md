@@ -121,15 +121,44 @@ src/
 
 ## Deployment
 
-This project can be deployed to any static hosting service:
+### GitHub Pages (Automated — Recommended)
 
-- **Vercel**: Connect your GitHub repository for automatic deployments
-- **Netlify**: Deploy with continuous integration from GitHub
-- **GitHub Pages**: Build and deploy with GitHub Actions
-- **Cloudflare Pages**: Fast global deployment
+This repository includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that automatically builds and deploys the site to GitHub Pages every time you push to the `main` branch.
 
-Build command: `npm run build`
-Output directory: `dist`
+**One-time setup:**
+
+1. Push your code to a GitHub repository (if you haven't already).
+2. In your repository, go to **Settings → Pages**.
+3. Under **Source**, select **GitHub Actions**.
+4. Push a commit to the `main` branch (or trigger the workflow manually via **Actions → Deploy to GitHub Pages → Run workflow**).
+
+Your site will be live at:
+```
+https://<your-github-username>.github.io/<repository-name>/
+```
+
+### Other Hosting Options
+
+| Platform | Instructions |
+|---|---|
+| **Vercel** | Import your GitHub repository at [vercel.com/new](https://vercel.com/new). Build command: `npm run build`, output directory: `dist`. |
+| **Netlify** | Import your GitHub repository at [app.netlify.com](https://app.netlify.com). Build command: `npm run build`, publish directory: `dist`. |
+| **Cloudflare Pages** | Connect your repository in the Cloudflare dashboard. Build command: `npm run build`, output directory: `dist`. |
+
+> **Note for Vercel / Netlify / Cloudflare Pages:** No extra configuration is needed — the `VITE_BASE_URL` environment variable defaults to `/`, so routing works correctly on these platforms out of the box.
+
+### Manual Build & Deploy
+
+```sh
+# Install dependencies
+npm install
+
+# Build for production
+npm run build
+
+# The production files are in the dist/ folder
+# Upload the contents of dist/ to any static file host
+```
 
 ## License
 
