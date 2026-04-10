@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import StatusPulse from "@/components/ui/StatusPulse";
@@ -85,16 +86,23 @@ export default function TopNav() {
         {/* Actions */}
         <div className="flex flex-1 items-center justify-end gap-2">
           <StatusPulse className="hidden lg:inline-flex" />
-          <Button
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
             variant="ghost"
             size="icon"
             className="h-9 w-9 rounded-full"
             onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
-            title="Search (Cmd+K)"
+            aria-label="Search (Cmd+K)"
           >
             <Search className="h-4 w-4" />
             <span className="sr-only">Search</span>
           </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Search (Cmd+K)</p>
+            </TooltipContent>
+          </Tooltip>
           <ThemeToggle />
 
           {/* Mobile hamburger */}
