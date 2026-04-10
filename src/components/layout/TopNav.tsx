@@ -101,6 +101,20 @@ export default function TopNav() {
             </TooltipTrigger>
             <TooltipContent>
               <p>Search (Cmd+K)</p>
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 rounded-full"
+                onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
+                aria-label="Search"
+              >
+                <Search className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent className="flex items-center gap-2" side="bottom">
+              <span>Search</span>
+              <kbd className="inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+                <span className="text-xs">⌘</span>K
+              </kbd>
             </TooltipContent>
           </Tooltip>
           <ThemeToggle />
@@ -112,6 +126,8 @@ export default function TopNav() {
             className="h-9 w-9 rounded-full md:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
@@ -122,6 +138,7 @@ export default function TopNav() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
