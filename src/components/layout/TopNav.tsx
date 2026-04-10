@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import StatusPulse from "@/components/ui/StatusPulse";
@@ -85,16 +86,25 @@ export default function TopNav() {
         {/* Actions */}
         <div className="flex flex-1 items-center justify-end gap-2">
           <StatusPulse className="hidden lg:inline-flex" />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 rounded-full"
-            onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
-            title="Search (Cmd+K)"
-          >
-            <Search className="h-4 w-4" />
-            <span className="sr-only">Search</span>
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 rounded-full"
+                onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
+                aria-label="Search"
+              >
+                <Search className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent className="flex items-center gap-2" side="bottom">
+              <span>Search</span>
+              <kbd className="inline-flex h-5 items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+                <span className="text-xs">⌘</span>K
+              </kbd>
+            </TooltipContent>
+          </Tooltip>
           <ThemeToggle />
 
           {/* Mobile hamburger */}
@@ -104,6 +114,8 @@ export default function TopNav() {
             className="h-9 w-9 rounded-full md:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
@@ -114,6 +126,7 @@ export default function TopNav() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
