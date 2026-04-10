@@ -1,4 +1,5 @@
 import { Switch } from "@/components/ui/switch";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
@@ -23,11 +24,18 @@ export default function ThemeToggle({ className }: { className?: string }) {
         <Sun className="h-4 w-4" />
       </motion.div>
 
-      <Switch
-        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-        checked={!isDark}
-        onCheckedChange={(checked) => setTheme(checked ? "light" : "dark")}
-      />
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Switch
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            checked={!isDark}
+            onCheckedChange={(checked) => setTheme(checked ? "light" : "dark")}
+          />
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{isDark ? "Switch to light theme" : "Switch to dark theme"}</p>
+        </TooltipContent>
+      </Tooltip>
 
       <motion.div
         aria-hidden

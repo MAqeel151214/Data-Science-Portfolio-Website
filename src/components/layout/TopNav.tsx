@@ -89,6 +89,18 @@ export default function TopNav() {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9 rounded-full"
+            onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
+            aria-label="Search (Cmd+K)"
+          >
+            <Search className="h-4 w-4" />
+            <span className="sr-only">Search</span>
+          </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Search (Cmd+K)</p>
                 variant="ghost"
                 size="icon"
                 className="h-9 w-9 rounded-full"
