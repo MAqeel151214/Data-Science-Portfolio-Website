@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Heart } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const socials = [
   { href: "#", icon: Github, label: "GitHub" },
@@ -52,19 +53,25 @@ export default function Footer() {
           {/* Social icons */}
           <div className="flex items-center gap-3">
             {socials.map((s) => (
-              <motion.a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={s.label}
-                whileHover={{ scale: 1.15, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                className="grid h-10 w-10 place-items-center rounded-full border border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
-                onClick={s.href === "#" ? (e) => e.preventDefault() : undefined}
-              >
-                <s.icon className="h-4 w-4" />
-              </motion.a>
+              <Tooltip key={s.label}>
+                <TooltipTrigger asChild>
+                  <motion.a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    whileHover={{ scale: 1.15, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    onClick={s.href === "#" ? (e) => e.preventDefault() : undefined}
+                  >
+                    <s.icon className="h-4 w-4" />
+                  </motion.a>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>{s.label}</p>
+                </TooltipContent>
+              </Tooltip>
             ))}
           </div>
         </div>
