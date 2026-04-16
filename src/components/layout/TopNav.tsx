@@ -89,25 +89,14 @@ export default function TopNav() {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 rounded-full"
-            onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
-            aria-label="Search (Cmd+K)"
-          >
-            <Search className="h-4 w-4" />
-            <span className="sr-only">Search</span>
-          </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Search (Cmd+K)</p>
                 variant="ghost"
                 size="icon"
                 className="h-9 w-9 rounded-full"
                 onClick={() => window.dispatchEvent(new CustomEvent("lovable:command-palette"))}
-                aria-label="Search"
+                aria-label="Search (Cmd+K)"
               >
                 <Search className="h-4 w-4" />
+                <span className="sr-only">Search</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent className="flex items-center gap-2" side="bottom">
@@ -120,17 +109,24 @@ export default function TopNav() {
           <ThemeToggle />
 
           {/* Mobile hamburger */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 rounded-full md:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 rounded-full md:hidden"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
+              >
+                {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>{mobileOpen ? "Close menu" : "Open menu"}</p>
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
 
