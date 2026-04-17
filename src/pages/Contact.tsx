@@ -12,7 +12,8 @@ import { z } from "zod";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import { motion } from "framer-motion";
-import { Send, Github, Linkedin, Mail } from "lucide-react";
+import { Send, Github, Linkedin, Mail, Loader2 } from "lucide-react";
+import { useState } from "react";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Max 100 characters"),
@@ -31,6 +32,8 @@ const SOCIALS = [
 
 export default function Contact() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
 
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
@@ -38,7 +41,13 @@ export default function Contact() {
     mode: "onBlur",
   });
 
-  const onSubmit = (values: ContactValues) => {
+  const onSubmit = async (values: ContactValues) => {
+    setIsSubmitting(true);
+    setSubmitMessage("Opening email client...");
+
+    // Artificial delay to show loading state and allow screen reader announcement
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
     const { name, email, subject, message } = values;
     const to = "hello@example.com";
     const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
@@ -49,10 +58,16 @@ export default function Contact() {
       title: "Opening email client...",
       description: "If nothing happens, please email hello@example.com directly.",
     });
+
+    setIsSubmitting(false);
   };
 
   return (
     <main className="min-h-screen bg-background">
+      {/* Screen reader announcement for submission status */}
+      <div aria-live="polite" className="sr-only">
+        {submitMessage}
+      </div>
       <header className="relative overflow-hidden border-b border-border/40 bg-secondary/20">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/[0.03] via-transparent to-primary/[0.02]" />
         <div className="container relative py-24 md:py-32">
@@ -142,11 +157,15 @@ export default function Contact() {
                         />
 
                         <div className="flex flex-wrap items-center gap-4 pt-2">
-                          <Button type="submit" size="lg" className="group rounded-full px-8 text-base">
-                            <Send className="mr-2 h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                            Open email client
+                          <Button type="submit" size="lg" className="group rounded-full px-8 text-base" disabled={isSubmitting}>
+                            {isSubmitting ? (
+                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            ) : (
+                              <Send className="mr-2 h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            )}
+                            {isSubmitting ? "Opening..." : "Open email client"}
                           </Button>
-                          <Button asChild variant="outline" size="lg" className="rounded-full border-2 px-8 text-base">
+                          <Button asChild variant="outline" size="lg" className="rounded-full border-2 px-8 text-base" disabled={isSubmitting}>
                             <a href="mailto:hello@example.com">Email directly</a>
                           </Button>
                         </div>
