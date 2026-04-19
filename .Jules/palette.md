@@ -9,3 +9,6 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+## 2024-05-19 - Keyboard Navigation and Focus States
+**Learning:** Adding a "Skip to main content" link and explicit `focus-visible` states to navigation elements dramatically improves the experience for keyboard and screen reader users, making it easier to bypass repetitive nav and visually track focus.
+**Action:** Always include a "Skip to main content" link that targets the main content container with `tabIndex={-1}` and `outline-none`. Consistently apply explicit `focus-visible` ring utilities (`focus-visible:ring-2 focus-visible:ring-ring`, etc.) to interactive elements like custom navigation links that might lack default browser focus indicators.
