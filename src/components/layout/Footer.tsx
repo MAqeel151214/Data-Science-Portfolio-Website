@@ -23,7 +23,7 @@ export default function Footer() {
           <div className="flex flex-col items-center gap-4 md:items-start">
             <Link
               to="/"
-              className="font-serif text-xl font-bold tracking-tight text-primary transition-opacity hover:opacity-80"
+              className="font-serif text-xl font-bold tracking-tight text-primary transition-opacity hover:opacity-80 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Data Narrative Studio
             </Link>
@@ -43,7 +43,7 @@ export default function Footer() {
               <Link
                 key={link.to}
                 to={link.to}
-                className="text-sm font-semibold text-muted-foreground transition-colors hover:text-primary hover:underline underline-offset-4"
+                className="text-sm font-semibold text-muted-foreground transition-colors hover:text-primary hover:underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 {link.label}
               </Link>
@@ -62,7 +62,7 @@ export default function Footer() {
                     aria-label={s.label}
                     whileHover={{ scale: 1.15, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
+                    className="grid h-10 w-10 place-items-center rounded-full border border-border/50 text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     onClick={s.href === "#" ? (e) => e.preventDefault() : undefined}
                   >
                     <s.icon className="h-4 w-4" />

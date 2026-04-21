@@ -9,3 +9,6 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+## 2024-05-18 - Keyboard Navigation Missing on React Router Links
+**Learning:** Custom routing components like React Router's `<Link>` and `framer-motion`'s `<motion.a>` might lack the native interactive element outline out of the box when custom Tailwind classes overwrite the base styling, which negatively affects keyboard navigation and accessibility.
+**Action:** Always ensure that explicit `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2` utility classes are added to non-native or heavily-styled interactive components like router links and navigation menus, to guarantee a consistent visual focus indicator for keyboard users.
