@@ -38,11 +38,17 @@ function AnimatedRoutes() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <a
+        href="#main-content"
+        className="absolute left-0 top-0 z-[100] m-3 -translate-y-[150%] rounded-md bg-primary p-3 font-medium text-primary-foreground transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+      >
+        Skip to main content
+      </a>
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <main id="main-content" className="flex-1 focus:outline-none" tabIndex={-1}>
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
@@ -104,7 +110,7 @@ function AnimatedRoutes() {
           />
         </Routes>
       </AnimatePresence>
-      </div>
+      </main>
       <Footer />
     </div>
   );

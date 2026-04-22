@@ -9,3 +9,7 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+
+## 2024-05-20 - Adding Skip-to-Content Link
+**Learning:** Single Page Applications (SPAs) like React often lose native "skip to content" functionality, leaving keyboard and screen reader users trapped in repetitive top navigation loops. Additionally, `tabIndex={-1}` is required on the target `main` container so that programmatic focus works smoothly, while `focus:outline-none` prevents the container from showing an ugly focus ring after being skipped to.
+**Action:** Always include a visually hidden, focusable "Skip to main content" link as the first element in the DOM (e.g., in `App.tsx`) and ensure the main content wrapper has a matching `id` and `tabIndex={-1}` to support programmatic focus.
