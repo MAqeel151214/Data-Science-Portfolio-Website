@@ -46,7 +46,7 @@ export default function TopNav() {
       <div className="container flex h-16 items-center justify-between">
         {/* Brand */}
         <div className="mr-4 hidden md:flex">
-          <Link to="/" className="mr-6 flex items-center space-x-2 group">
+          <Link to="/" className="mr-6 flex items-center space-x-2 group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
             <span className="hidden font-serif text-xl font-bold tracking-tighter sm:inline-block transition-colors group-hover:text-primary">
               Data Narrative Studio
             </span>
@@ -54,7 +54,7 @@ export default function TopNav() {
         </div>
 
         {/* Mobile Brand */}
-        <Link to="/" className="mr-6 flex items-center space-x-2 md:hidden">
+        <Link to="/" className="mr-6 flex items-center space-x-2 md:hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
           <span className="font-serif text-lg font-bold tracking-tighter">DNS</span>
         </Link>
 
@@ -65,7 +65,7 @@ export default function TopNav() {
               key={link.href}
               to={link.href}
               className={cn(
-                "relative rounded-full px-4 py-2 transition-all hover:text-foreground",
+                "relative rounded-full px-4 py-2 transition-all hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 isActive(link.href)
                   ? "text-foreground font-semibold"
                   : "text-muted-foreground"
@@ -147,7 +147,7 @@ export default function TopNav() {
                   key={link.href}
                   to={link.href}
                   className={cn(
-                    "rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                    "rounded-xl px-4 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     isActive(link.href)
                       ? "bg-secondary text-foreground font-semibold"
                       : "text-muted-foreground hover:bg-secondary/50"
