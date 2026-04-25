@@ -1,4 +1,3 @@
-
 ## 2024-05-18 - Replacing Native Tooltips with Styled Tooltips
 **Learning:** Native browser `title` attributes on icon-only buttons create an inconsistent, unpolished UI experience and don't match the design system's aesthetic or interaction patterns.
 **Action:** Always replace native `title` attributes with the design system's `Tooltip` component while maintaining an `aria-label` on the trigger for screen reader accessibility.
@@ -9,3 +8,7 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+
+## 2024-05-19 - Skip to Content Implementation in SPAs
+**Learning:** When adding a "Skip to Content" link in a React SPA, the target container must have `tabIndex={-1}` so it can receive programmatic focus without interfering with regular tab order. Additionally, applying `focus:outline-none` prevents the browser from showing a confusing focus ring around the entire main content area when it receives focus from the skip link.
+**Action:** When implementing or modifying 'skip to content' navigation in this SPA, ensure the target container (e.g., `<main id="main-content">`) includes `tabIndex={-1}` for programmatic focus and `focus:outline-none` (using `focus-visible` for interactive children instead) to prevent visible focus rings on the container itself.
