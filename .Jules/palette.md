@@ -9,3 +9,7 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+
+## 2024-05-20 - Skip-to-Content Link Focus Management
+**Learning:** When implementing a 'skip to content' link in a single-page application (SPA) using React Router, simply scrolling to the target element is not enough for keyboard and screen reader accessibility. True focus must be shifted to the target element. The target container needs `tabIndex={-1}` to receive programmatic focus, and `focus:outline-none` to avoid a visually confusing outline. Additionally, calling `el.focus({ preventScroll: true })` ensures the focus is correctly applied without disrupting smooth scroll behavior.
+**Action:** When adding hash navigation or 'skip to content' functionality, ensure the target element can receive focus programmatically (`tabIndex={-1}` and `outline:none`), and explicitly set focus to it via JS when navigation occurs.
