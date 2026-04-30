@@ -9,3 +9,7 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+
+## 2024-06-25 - Skip to Content and SPA Route Focus Management
+**Learning:** Single Page Applications (SPAs) often fail to announce page changes to screen readers and force keyboard users to tab through the navigation on every route change. Implementing a "Skip to content" link and programmatically shifting focus to a main content container (with `tabIndex={-1}`) upon route change is critical for a smooth accessibility experience in SPAs.
+**Action:** When working on SPA layouts (e.g., in `App.tsx`), always include a visually hidden but focusable "Skip to content" link. Additionally, intercept route changes using `useEffect` to call `focus()` on the main content container (`id="main-content"`), ensuring `tabIndex={-1}` and `focus-visible:outline-none` are applied to the container so it receives programmatic focus without showing an unwanted focus ring.

@@ -25,24 +25,35 @@ const queryClient = new QueryClient();
 function AnimatedRoutes() {
   const location = useLocation();
 
-  // Hash navigation: scroll to section ids on route change (supports command palette section jumps)
+  // Route change focus management and hash navigation
   useEffect(() => {
-    if (!location.hash) return;
-    const id = decodeURIComponent(location.hash.replace("#", ""));
-    const el = document.getElementById(id);
-    if (!el) return;
-
-    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.replace("#", ""));
+      const el = document.getElementById(id);
+      if (el) {
+        const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        el.focus({ preventScroll: true });
+      }
+    } else {
+      const el = document.getElementById("main-content");
+      if (el) el.focus({ preventScroll: true });
+    }
   }, [location.hash, location.pathname]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <div id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
