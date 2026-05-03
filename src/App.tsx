@@ -12,7 +12,7 @@ import About from "./pages/About";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import PageTransition from "./components/motion/PageTransition";
 import ScrollProgress from "./components/motion/ScrollProgress";
 import TopNav from "./components/layout/TopNav";
@@ -25,24 +25,50 @@ const queryClient = new QueryClient();
 function AnimatedRoutes() {
   const location = useLocation();
 
-  // Hash navigation: scroll to section ids on route change (supports command palette section jumps)
-  useEffect(() => {
-    if (!location.hash) return;
-    const id = decodeURIComponent(location.hash.replace("#", ""));
-    const el = document.getElementById(id);
-    if (!el) return;
+  const isInitialRender = useRef(true);
 
-    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
-  }, [location.hash, location.pathname]);
+  // Focus management and hash navigation
+  useEffect(() => {
+    if (isInitialRender.current) {
+      isInitialRender.current = false;
+      return;
+    }
+
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.replace("#", ""));
+      const el = document.getElementById(id);
+      if (el) {
+        const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        el.focus({ preventScroll: true });
+        return;
+      }
+    }
+
+    // Shift focus to main content on client-side navigations to assist screen readers
+    const mainContent = document.getElementById("main-content");
+    if (mainContent) {
+      mainContent.focus({ preventScroll: true });
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        Skip to main content
+      </a>
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <div
+        id="main-content"
+        className="flex-1 focus:outline-none focus-visible:outline-none"
+        tabIndex={-1}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
