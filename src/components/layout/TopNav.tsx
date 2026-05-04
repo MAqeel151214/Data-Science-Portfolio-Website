@@ -65,7 +65,7 @@ export default function TopNav() {
               key={link.href}
               to={link.href}
               className={cn(
-                "relative rounded-full px-4 py-2 transition-all hover:text-foreground",
+                "relative rounded-full px-4 py-2 transition-all hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 isActive(link.href)
                   ? "text-foreground font-semibold"
                   : "text-muted-foreground"
@@ -147,7 +147,7 @@ export default function TopNav() {
                   key={link.href}
                   to={link.href}
                   className={cn(
-                    "rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                    "rounded-xl px-4 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     isActive(link.href)
                       ? "bg-secondary text-foreground font-semibold"
                       : "text-muted-foreground hover:bg-secondary/50"
