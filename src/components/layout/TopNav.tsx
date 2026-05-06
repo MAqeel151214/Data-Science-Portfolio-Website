@@ -43,6 +43,20 @@ export default function TopNav() {
         scrolled && "shadow-sm shadow-primary/5"
       )}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-[100] focus:m-2 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+        onClick={(e) => {
+          const mainContent = document.getElementById("main-content");
+          if (mainContent) {
+            e.preventDefault();
+            mainContent.focus({ preventScroll: true });
+            mainContent.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }}
+      >
+        Skip to main content
+      </a>
       <div className="container flex h-16 items-center justify-between">
         {/* Brand */}
         <div className="mr-4 hidden md:flex">
