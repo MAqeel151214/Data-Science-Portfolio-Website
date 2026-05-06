@@ -42,7 +42,7 @@ function AnimatedRoutes() {
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <div id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
