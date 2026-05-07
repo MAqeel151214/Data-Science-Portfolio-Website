@@ -33,16 +33,28 @@ function AnimatedRoutes() {
     if (!el) return;
 
     const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    el.focus({ preventScroll: true });
     el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
   }, [location.hash, location.pathname]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <a
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main-content")?.focus({ preventScroll: true });
+          document.getElementById("main-content")?.scrollIntoView({ behavior: "smooth" });
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] bg-background text-foreground px-4 py-2 rounded-md shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <div id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
