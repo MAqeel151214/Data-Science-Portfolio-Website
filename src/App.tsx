@@ -19,6 +19,7 @@ import TopNav from "./components/layout/TopNav";
 import Footer from "./components/layout/Footer";
 import CommandPalette from "./components/command-palette/CommandPalette";
 import BackToTop from "./components/ui/BackToTop";
+import SkipToContent from "./components/ui/SkipToContent";
 
 const queryClient = new QueryClient();
 
@@ -38,11 +39,12 @@ function AnimatedRoutes() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <SkipToContent />
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
@@ -104,7 +106,7 @@ function AnimatedRoutes() {
           />
         </Routes>
       </AnimatePresence>
-      </div>
+      </main>
       <Footer />
     </div>
   );
