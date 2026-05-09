@@ -9,3 +9,7 @@
 ## 2026-04-16 - Adding Tooltips to Icon-Only Buttons
 **Learning:** Tooltips are a critical part of the UX for icon-only buttons as they provide necessary context for users. When integrating `Tooltip` components with React lists (e.g., social links map) or Framer Motion `AnimatePresence`, it is crucial to place the `key` prop correctly on the `Tooltip` rather than the inner element to avoid React warnings, and Tooltips wrap nicely around `motion` components without breaking exit animations.
 **Action:** Consistently use the design system's `Tooltip` component for all icon-only buttons. Ensure correct prop placement (e.g., `key`) when mapping over arrays or using animation libraries.
+
+## 2024-05-18 - Hash Navigation & Focus Management in Framer Motion Apps
+**Learning:** In React Single Page Applications (SPAs) with animation libraries like Framer Motion, native hash link navigation (like 'Skip to Content') is often intercepted or disrupted by page transitions. If the target element is within an `<AnimatePresence>` block, it may unmount/remount, losing focus.
+**Action:** When implementing 'skip to content' links, place the target container (`id="main-content"`) outside of the `<AnimatePresence>` block. Give it `tabIndex={-1}` and `focus:outline-none` so it can receive programmatic focus without an ugly visible ring. In the hash navigation hook, explicitly call `el.focus({ preventScroll: true })` after scrolling to ensure keyboard users are properly moved to the main content.
