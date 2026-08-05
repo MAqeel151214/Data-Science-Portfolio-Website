@@ -34,15 +34,22 @@ function AnimatedRoutes() {
 
     const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
   }, [location.hash, location.pathname]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:font-medium focus:rounded-br-lg"
+      >
+        Skip to main content
+      </a>
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
-      <div className="flex-1">
+      <div id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
