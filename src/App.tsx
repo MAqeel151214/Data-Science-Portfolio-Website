@@ -44,12 +44,16 @@ function AnimatedRoutes() {
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         Skip to content
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:p-4 focus:bg-background focus:text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:font-medium focus:rounded-br-lg"
+      >
+        Skip to main content
       </a>
       <ScrollProgress />
       <TopNav />
       <CommandPalette />
       <BackToTop />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
+      <div id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route
